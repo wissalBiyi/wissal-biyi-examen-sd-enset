@@ -34,9 +34,9 @@ public class TransferController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public String createTransfer(
-            @RequestParam String compteSource,
-            @RequestParam String compteDestination,
-            @RequestParam BigDecimal montant) {
+            @RequestParam("compteSource") String compteSource,
+            @RequestParam("compteDestination") String compteDestination,
+            @RequestParam("montant") BigDecimal montant) {
 
         String id = UUID.randomUUID().toString();
 
@@ -56,7 +56,7 @@ public class TransferController {
     @PutMapping("/{id}/status")
     public String updateStatus(
             @PathVariable("id") String id,
-            @RequestParam TransferStatus nouveauStatut) {
+            @RequestParam("nouveauStatut") TransferStatus nouveauStatut) {
 
         UpdateTransferStatusCommand command =
                 new UpdateTransferStatusCommand(id, nouveauStatut);

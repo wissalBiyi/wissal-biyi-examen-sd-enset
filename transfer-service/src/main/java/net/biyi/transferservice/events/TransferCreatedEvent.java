@@ -1,13 +1,15 @@
-
 package net.biyi.transferservice.events;
 
 import net.biyi.transferservice.enums.TransferStatus;
+import org.axonframework.eventsourcing.annotation.EventTag;
 
 import java.math.BigDecimal;
 
 public class TransferCreatedEvent {
 
+    @EventTag
     private String id;
+
     private String compteSource;
     private String compteDestination;
     private BigDecimal montant;
@@ -16,11 +18,12 @@ public class TransferCreatedEvent {
     public TransferCreatedEvent() {
     }
 
-    public TransferCreatedEvent(String id,
-                                String compteSource,
-                                String compteDestination,
-                                BigDecimal montant,
-                                TransferStatus statut) {
+    public TransferCreatedEvent(
+            String id,
+            String compteSource,
+            String compteDestination,
+            BigDecimal montant,
+            TransferStatus statut) {
         this.id = id;
         this.compteSource = compteSource;
         this.compteDestination = compteDestination;

@@ -1,11 +1,13 @@
-
 package net.biyi.transferservice.commands.commands;
 
 import net.biyi.transferservice.enums.TransferStatus;
+import org.axonframework.modelling.annotation.TargetEntityId;
 
 public class UpdateTransferStatusCommand {
 
+    @TargetEntityId
     private String id;
+
     private TransferStatus nouveauStatut;
 
     public UpdateTransferStatusCommand() {
