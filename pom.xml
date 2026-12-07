@@ -69,5 +69,6 @@
     </build>
     <modules>
         <module>beneficiary-service</module>
+        <module>transfer-service</module>
     </modules>
 </project>

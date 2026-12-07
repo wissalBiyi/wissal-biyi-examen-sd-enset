@@ -63,12 +63,11 @@ public class BeneficiaryController {
     }
     // Consulter tous les bénéficiaires
     @GetMapping
-    @SuppressWarnings("unchecked")
     public List<Beneficiary> getAllBeneficiaries() {
 
-        return (List<Beneficiary>) queryGateway.query(
+        return queryGateway.queryMany(
                 new GetAllBeneficiariesQuery(),
-                List.class
+                Beneficiary.class
         ).join();
     }
 
